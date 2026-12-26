@@ -54,7 +54,7 @@ After the first visit the deck opens without a network connection.
 
 ## Build the Mobile App
 
-iOS Safari has no Web Bluetooth, so iPhone and iPad need the native build. It requires Node.js 22, and Xcode or Android Studio.
+iOS Safari has no Web Bluetooth, so iPhone and iPad need the native build. It requires Node.js 24 or newer, and Xcode 27 or newer (iOS 16 or newer on the device) or Android Studio.
 
 ```bash
 git clone https://github.com/AtaCanYmc/RubberDeck.git
