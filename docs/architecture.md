@@ -31,3 +31,14 @@ Reusable tactile primitives encapsulate surface styling and active feedback with
 - `TactileButton.tsx`: Physical press-state buttons (`default`, `signal`, `ghost`, `danger`, `keycap`) aligned with `triggerHaptic`.
 - `StatusLed.tsx`: Physical 4px to 6px state indicators (`green`, `amber`, `red`, `signal`, `off`).
 - `SectionLabel.tsx`: Monospace hardware legend header with optional telemetry slot.
+
+## Site Entries
+
+Vite builds two HTML entries into `dist/`, which GitHub Pages serves under `/RubberDeck/`:
+
+| Entry | Published path | Role |
+| :--- | :--- | :--- |
+| `index.html` | `/RubberDeck/` | The control deck and PWA start URL. Capacitor loads the same entry. |
+| `about.html` | `/RubberDeck/about.html` | Product page. Its encoder imports `src/protocol/` directly, so it cannot drift from the deck. |
+
+The deck stays at the root so installed PWAs keep their start URL. `about.html` is excluded from the service worker precache and from its navigation fallback in `vite.config.ts`.

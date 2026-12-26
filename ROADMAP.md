@@ -6,7 +6,7 @@ Milestones reflect concrete engineering work tracked by version tag. Scope may a
 
 - [x] RubberOtter v1 framed wire protocol codec, XOR checksum, and 6-byte ACK parser (`src/protocol/`).
 - [x] Device profile definitions and capability gating for `rubberotter` and `rubberorca`.
-- [x] Sequential command queue with retry and timeout handling.
+- [x] Sequential command queue with ACK matching and timeout handling.
 - [x] Decoupled transports for Web Bluetooth, Web Serial, Capacitor BLE, and Mock testing.
 - [x] Standalone PWA build with GitHub Pages deployment and Capacitor 8 mobile configuration.
 - [x] Repository governance, CI verification, and automated release pipeline.
