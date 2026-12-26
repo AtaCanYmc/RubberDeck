@@ -81,20 +81,52 @@ export function Header() {
     }
   };
 
+  const preferences = (
+    <>
+      <select
+        value={locale}
+        onChange={(e) => {
+          void triggerHaptic(hapticsEnabled);
+          setLocale(e.target.value as Locale);
+        }}
+        aria-label={t.language}
+        className="h-9 rounded-lg border border-white/[0.08] bg-[#121215] px-2 font-mono text-[11px] font-medium whitespace-nowrap text-zinc-300 outline-none focus-visible:ring-2 focus-visible:ring-[#FF5500]"
+      >
+        {LOCALES.map((loc) => (
+          <option key={loc.id} value={loc.id}>
+            {loc.label}
+          </option>
+        ))}
+      </select>
+      <button
+        type="button"
+        onClick={() => {
+          void triggerHaptic(hapticsEnabled);
+          toggleTheme();
+        }}
+        aria-label={theme === 'dark' ? t.themeToLight : t.themeToDark}
+        title={theme === 'dark' ? t.themeToLight : t.themeToDark}
+        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/[0.08] bg-[#121215] text-zinc-400 transition-colors hover:text-zinc-100"
+      >
+        {theme === 'dark' ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
+      </button>
+    </>
+  );
+
   return (
     <header className="pt-safe sticky top-0 z-30 border-b border-white/[0.08] bg-[#09090B]/90 backdrop-blur-md">
       <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 px-4">
         {/* Left: Wordmark + Active Profile Switcher */}
         <div className="flex min-w-0 items-center gap-3">
-          <div className="flex items-center gap-2.5">
+          <div className="flex min-w-0 items-center gap-2.5">
             <span
               className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-white/[0.1] bg-[#141418] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
               aria-hidden="true"
             >
               <span className="h-2.5 w-2.5 rounded-[3px] bg-[#FF5500]" />
             </span>
-            <div className="flex items-baseline gap-2">
-              <h1 className="text-sm font-semibold tracking-tight text-zinc-100">
+            <div className="flex min-w-0 items-baseline gap-2">
+              <h1 className="truncate text-sm font-semibold tracking-tight text-zinc-100 max-[379px]:sr-only">
                 RubberDeck
               </h1>
               <span className="hidden font-mono text-[10px] uppercase tracking-widest text-zinc-500 sm:inline">
@@ -130,7 +162,7 @@ export function Header() {
         </div>
 
         {/* Right: TX Telemetry + Interactive Connection Pill */}
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           {/* Live TX / Queue Activity Indicator */}
           <div
             className="hidden items-center gap-1.5 rounded-lg border border-white/[0.07] bg-[#121215] px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-widest text-zinc-500 lg:flex"
@@ -157,7 +189,7 @@ export function Header() {
               value={transportKind}
               disabled={isConnected}
               onChange={(e) => setTransportKind(e.target.value as TransportKind)}
-              className="hw-select min-w-[6.75rem] rounded-l-full bg-transparent py-1 pl-2.5 pr-1.5 font-mono text-[11px] font-medium text-zinc-300 focus:outline-none disabled:opacity-60"
+              className="hw-select min-w-[5rem] sm:min-w-[6.75rem] rounded-l-full bg-transparent py-1 pl-2.5 pr-1.5 font-mono text-[11px] font-medium text-zinc-300 focus:outline-none disabled:opacity-60"
             >
               {availableTransports.map((kind) => (
                 <option key={kind} value={kind} className="bg-[#121215] text-zinc-100">
@@ -184,7 +216,7 @@ export function Header() {
               />
               {isConnected ? (
                 <>
-                  <span className="max-w-[96px] truncate">
+                  <span className="max-w-[56px] truncate sm:max-w-[96px]">
                     {connectedDevice ? connectedDevice.name : TRANSPORT_SHORT[transportKind]}
                   </span>
                   <Unplug className="h-3 w-3 opacity-80" />
@@ -202,34 +234,9 @@ export function Header() {
                 </>
               )}
             </button>
-            <select
-              value={locale}
-              onChange={(e) => {
-                void triggerHaptic(hapticsEnabled);
-                setLocale(e.target.value as Locale);
-              }}
-              aria-label={t.language}
-              className="h-9 rounded-lg border border-white/[0.08] bg-[#121215] px-2 font-mono text-[11px] font-medium whitespace-nowrap text-zinc-300 outline-none focus-visible:ring-2 focus-visible:ring-[#FF5500]"
-            >
-              {LOCALES.map((loc) => (
-                <option key={loc.id} value={loc.id}>
-                  {loc.label}
-                </option>
-              ))}
-            </select>
-            <button
-              type="button"
-              onClick={() => {
-                void triggerHaptic(hapticsEnabled);
-                toggleTheme();
-              }}
-              aria-label={theme === 'dark' ? t.themeToLight : t.themeToDark}
-              title={theme === 'dark' ? t.themeToLight : t.themeToDark}
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/[0.08] bg-[#121215] text-zinc-400 transition-colors hover:text-zinc-100"
-            >
-              {theme === 'dark' ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
-            </button>
           </div>
+
+          <div className="hidden items-center gap-2 sm:flex">{preferences}</div>
         </div>
       </div>
 
@@ -258,9 +265,12 @@ export function Header() {
           })}
         </div>
 
-        <span className="font-mono text-[10px] uppercase tracking-wider text-zinc-500 tabular-nums">
-          {isBusy ? 'TX BUSY' : `${profile.maxPayloadBytes} B MAX`}
-        </span>
+        <div className="flex items-center gap-2">
+          <span className="hidden font-mono text-[10px] uppercase tracking-wider text-zinc-500 tabular-nums min-[380px]:inline">
+            {isBusy ? 'TX BUSY' : `${profile.maxPayloadBytes} B MAX`}
+          </span>
+          {preferences}
+        </div>
       </div>
     </header>
   );
