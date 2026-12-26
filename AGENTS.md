@@ -52,6 +52,7 @@ npm run build      # tsc --noEmit && vite build; emits dist/ + PWA service worke
 ## Conventions
 
 - **Conventional Commits** (commits + PRs); Release Please (`release-please-config.json`, `.release-please-manifest.json`, `release-please.yml`) generates `CHANGELOG.md` + version bumps from commits; don't hand-edit `CHANGELOG.md` or `version`. Types: `feat`, `fix`, `perf`, `refactor`, `docs`, `test`, `ci`, `chore` (hidden). Branch from `main`: `feat/`, `fix/`, `docs/`, `refactor/`, `test/`. Scope examples `feat(protocol):`, `fix(transport):`. PR checklist: [.github/PULL_REQUEST_TEMPLATE](.github/PULL_REQUEST_TEMPLATE).
+- Non-draft owner PRs auto-merge (squash) once the required `verify` check passes (`.github/workflows/owner-auto-merge.yml`, repository secret `AUTO_MERGE_TOKEN`); open a draft to hold one back.
 - Update docs for user-facing/architectural changes (`docs/`, `README.md`; index `docs/README.md`; `SECURITY.md`; `ROADMAP.md`). CI `well-document-gate` checks governance files, no em-dash / buzzwords in README, and that relative markdown links resolve. `.markdownlint.json` present.
 - No secrets in repo; `.env*` gitignored (`.env.example` allowed); app reads no custom env vars (only built-in `import.meta.env.BASE_URL` and `MODE`, in `FirmwareLinksPanel`); `.env` files unused. `android/`, `ios/`, `dist/`, `node_modules`, `.idea`, `.vscode`, `brag-output/`, `*.tsbuildinfo`, `*.log` gitignored. `brag-output/` holds generated launch-video artifacts.
 - `package.json` `overrides` pins `serialize-javascript`; don't drop it when editing dependencies.
