@@ -1,23 +1,28 @@
 {
   "appName": "RubberDeck",
   "bundleId": "io.github.atacanymc.rubberdeck",
-  "lastReviewed": "2026-11-22",
+  "lastReviewed": "2026-12-26",
   "privacyPolicyUrl": "https://atacanymc.github.io/RubberDeck/privacy.html",
-  "supportUrl": "https://github.com/AtaCanYmc/RubberDeck/issues",
+  "supportUrl": "https://atacanymc.github.io/RubberDeck/support.html",
   "checks": {
     "noThirdPartyNetworkTracking": "pass",
     "androidNeverForLocationEnabled": "pass",
     "privacyPolicyHostedInRepo": "pass",
     "mockDemoModeAvailable": "pass",
     "nativeAndroidProjectGenerated": "pending",
-    "nativeIosProjectGenerated": "pending",
-    "iosBluetoothPurposeStringConfigured": "pending",
-    "iosPrivacyManifestConfigured": "pending",
+    "nativeIosProjectGenerated": "pass",
+    "iosBluetoothPurposeStringConfigured": "pass",
+    "iosPrivacyManifestConfigured": "pass",
     "androidManifestNeverForLocationConfigured": "pending",
     "hardwareDemoVideoRecorded": "pending",
     "appStoreConnectPrivacyLabelsCompleted": "pending",
     "googlePlayDataSafetyFormCompleted": "pending",
     "apple2026AgeRatingCompleted": "pending",
-    "googlePlayClosedTest12Testers14Days": "pending"
+    "googlePlayClosedTest12Testers14Days": "pending",
+    "iosAppIconAndLaunchScreen": "pass",
+    "iosStoreMetadataAndScreenshots": "pass",
+    "iosSignedUpload": "pending",
+    "iosTestedOnDeviceWithBoard": "pending",
+    "appleEuTraderStatusDeclared": "pending"
   }
 }

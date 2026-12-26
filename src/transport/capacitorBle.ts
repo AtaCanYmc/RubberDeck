@@ -74,10 +74,14 @@ export class CapacitorBleTransport implements Transport {
   }
 
   async connect(deviceId?: string): Promise<TransportDevice> {
-    await this.ensureInitialized();
     this.setState('connecting');
 
     try {
+      await this.ensureInitialized();
+      if (!(await BleClient.isEnabled())) {
+        throw new Error('Bluetooth is off.');
+      }
+
       let targetId = deviceId;
       let targetName = 'RubberDeck BLE';
 

@@ -5,6 +5,7 @@
       "release-type": "node",
       "package-name": "rubberdeck",
       "changelog-path": "CHANGELOG.md",
+      "extra-files": [{ "type": "generic", "path": "ios/App/Version.xcconfig" }],
       "bump-minor-pre-major": true,
       "bump-patch-for-minor-pre-major": true,
       "changelog-sections": [

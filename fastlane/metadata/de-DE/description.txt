@@ -1,0 +1,19 @@
+RubberDeck macht dein iPhone oder iPad zur Fernbedienung für deinen Computer. Die App verbindet sich über Bluetooth mit einem RubberOtter- oder RubberOrca-Board am USB-Anschluss. Der Computer sieht eine normale Tastatur und Maus, du musst dort also nichts installieren.
+
+Du brauchst ein RubberOtter- oder RubberOrca-Board. Beide sind Open-Source-Projekte zum Selberbauen. Ohne Board wählst du oben „Demo“ und probierst alle Bereiche aus.
+
+DAS KANNST DU TUN
+- Mit dem Trackpad zeigen, klicken und scrollen
+- Wiedergabe, Titel und Lautstärke steuern
+- Präsentieren: vor, zurück, Vollbild, schwarzer Bildschirm
+- Den Computer durch Gedrückthalten sperren
+- Bis zu 16 Makros auf einem RubberOrca-Board speichern und mit einem Druck starten
+- Text- und Tastenbefehle über die Konsole senden und jede Antwort sehen
+
+IMMER KLAR
+Eine Zeile oben zeigt die Verbindung, den letzten Befehl und bei Problemen den Grund. Tasten leuchten nur orange, wenn ein Befehl gesendet wird.
+
+PRIVAT
+Kein Konto, keine Werbung, kein Tracking. Die App erfasst keine Daten.
+
+RubberDeck ist Open Source unter der MIT-Lizenz. Nutze die App nur mit Computern, die dir gehören oder die du steuern darfst.

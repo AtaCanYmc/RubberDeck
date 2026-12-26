@@ -7,7 +7,8 @@ import {
 } from '../transport';
 import { CommandQueue } from '../protocol/commandQueue';
 import { bytesToHex, parseAckPacket } from '../protocol';
-import { useDeckStore } from '../store/useDeckStore';
+import { describeConnectionError } from '../services/connectionErrors';
+import { selectMessages, useDeckStore } from '../store/useDeckStore';
 
 let activeTransport: Transport | null = null;
 let activeQueue: CommandQueue | null = null;
@@ -105,8 +106,15 @@ export function useDeviceConnection() {
         appendLog('info', `Connected to ${device.name} (${device.id}).`);
       } catch (err: unknown) {
         const msg = err instanceof Error ? err.message : String(err);
-        appendLog('error', `Connection failed: ${msg}`);
         teardownTransport();
+        const reason = describeConnectionError(msg, selectMessages(useDeckStore.getState()));
+        if (reason === null) {
+          setConnectionState('disconnected', null);
+          appendLog('info', 'No device selected.');
+        } else {
+          setConnectionState('error', reason);
+          appendLog('error', `Connection failed: ${msg}`);
+        }
       }
     },
     [

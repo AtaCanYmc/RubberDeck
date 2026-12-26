@@ -19,6 +19,17 @@ export const fr: Messages = {
   navAutomate: 'Automatiser',
   navBoard: 'Carte',
   needsOrca: 'Une RubberOrca est nécessaire. Si c’est votre carte, sélectionnez-la en haut.',
+  picker: {
+    scanning: 'Recherche de votre carte…',
+    cancel: 'Annuler',
+    availableDevices: 'Choisissez votre carte',
+    noDeviceFound: 'Aucune carte trouvée',
+  },
+  bluetooth: {
+    denied: 'RubberDeck n’a pas accès au Bluetooth. Autorisez-le dans Réglages.',
+    off: 'Le Bluetooth est désactivé. Activez-le et reconnectez-vous.',
+    unsupported: 'Cet appareil n’a pas de Bluetooth. Choisissez Démo pour essayer.',
+  },
   transports: {
     'capacitor-ble': 'Bluetooth',
     'web-bluetooth': 'Bluetooth',

@@ -23,3 +23,9 @@ export const MESSAGES: Record<Locale, Messages> = {
   fr,
   es,
 };
+
+/** The saved choice, else the first device language the app speaks, else English. */
+export function resolveLocale(saved: string | null, deviceLanguages: readonly string[]): Locale {
+  const candidates = [saved, ...deviceLanguages.map((tag) => tag.split('-')[0])];
+  return LOCALES.find((l) => l.id === candidates.find((c) => LOCALES.some((x) => x.id === c)))?.id ?? 'en';
+}

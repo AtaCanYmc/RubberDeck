@@ -1,0 +1,1 @@
+trackpad,presenter,slides,media,macro,keyboard,mouse,HID,bluetooth,BLE,ESP32,maker,clicker

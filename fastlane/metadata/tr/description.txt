@@ -1,0 +1,19 @@
+RubberDeck, iPhone veya iPad'ini bilgisayarın için bir kumandaya dönüştürür. USB girişine takılı RubberOtter veya RubberOrca kartına Bluetooth ile bağlanır. Bilgisayar sıradan bir klavye ve fare görür; üzerine bir şey kurman gerekmez.
+
+Bir RubberOtter veya RubberOrca kartı gerekir. İkisi de kendin yapabileceğin açık kaynaklı projelerdir. Kartın yoksa yukarıdan Demo'yu seçip bütün panelleri deneyebilirsin.
+
+NELER YAPABİLİRSİN
+- Trackpad ile imleci hareket ettir, tıkla ve kaydır
+- Oynat, duraklat, parça değiştir, sesi ayarla
+- Sunum yönet: ileri, geri, tam ekran, karart
+- Basılı tutarak bilgisayarı kilitle
+- RubberOrca kartında 16 makroya kadar sakla, tek dokunuşla çalıştır
+- Konsoldan metin ve tuş komutları gönder, her yanıtı gör
+
+HER ŞEY AÇIK
+Üstteki satır bağlantıyı, gönderilen son komutu ve bir sorun olursa nedenini gösterir. Tuşlar yalnızca komut gittiğinde turuncu yanar.
+
+GİZLİ
+Hesap yok, reklam yok, takip yok. Uygulama veri toplamaz.
+
+RubberDeck, MIT lisanslı açık kaynaklı bir uygulamadır. Yalnızca sana ait olan veya kullanma iznin olan bilgisayarlarda kullan.

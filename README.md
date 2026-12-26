@@ -146,11 +146,10 @@ RubberDeck/
 
 ## Capacitor 9 Mobile Build
 
-Native builds need Node.js 24 or newer, and Xcode 27 or newer for iOS. See [docs/transports.md](docs/transports.md) for details and for moving a Capacitor 8 project.
+Native builds need Node.js 24 or newer, and Xcode 27 or newer for iOS. See [docs/transports.md](docs/transports.md) for details, and [docs/app-store-review.md](docs/app-store-review.md) for store submission.
 
 ```bash
 npx cap add android
-npx cap add ios
 npm run cap:sync
 npm run cap:open:android
 npm run cap:open:ios

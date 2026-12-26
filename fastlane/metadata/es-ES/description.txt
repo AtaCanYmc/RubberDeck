@@ -1,0 +1,19 @@
+RubberDeck convierte tu iPhone o iPad en un mando para tu ordenador. Se conecta por Bluetooth a una placa RubberOtter o RubberOrca enchufada a un puerto USB. El ordenador ve un teclado y un ratón normales, así que no hay que instalar nada en él.
+
+Necesitas una placa RubberOtter o RubberOrca. Ambas son proyectos de código abierto que puedes montar tú. Si no tienes placa, elige Demo arriba y prueba todos los paneles.
+
+QUÉ PUEDES HACER
+- Mover el puntero, hacer clic y desplazarte con el trackpad
+- Reproducir, pausar, cambiar de pista y ajustar el volumen
+- Controlar una presentación: siguiente, anterior, pantalla completa, pantalla en negro
+- Bloquear el ordenador manteniendo pulsado
+- Guardar hasta 16 macros en una placa RubberOrca y ejecutarlas con una pulsación
+- Enviar texto y teclas desde la consola y ver cada respuesta
+
+SIEMPRE CLARO
+Una línea en la parte superior muestra la conexión, el último comando y la causa si algo falla. Las teclas solo se iluminan en naranja cuando se envía un comando.
+
+PRIVADO
+Sin cuenta, sin anuncios y sin seguimiento. La app no recopila datos.
+
+RubberDeck es de código abierto con licencia MIT. Úsalo solo con ordenadores que sean tuyos o que tengas permiso para controlar.

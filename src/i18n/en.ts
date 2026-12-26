@@ -17,6 +17,18 @@ export interface Messages {
   readonly navAutomate: string;
   readonly navBoard: string;
   readonly needsOrca: string;
+  /** Strings of the native Bluetooth dialog; the keys are the plugin's. */
+  readonly picker: {
+    readonly scanning: string;
+    readonly cancel: string;
+    readonly availableDevices: string;
+    readonly noDeviceFound: string;
+  };
+  readonly bluetooth: {
+    readonly denied: string;
+    readonly off: string;
+    readonly unsupported: string;
+  };
   readonly transports: {
     readonly 'capacitor-ble': string;
     readonly 'web-bluetooth': string;
@@ -140,6 +152,17 @@ export const en: Messages = {
   navAutomate: 'Automate',
   navBoard: 'Board',
   needsOrca: 'This needs a RubberOrca. If that is your board, select it at the top.',
+  picker: {
+    scanning: 'Looking for your board…',
+    cancel: 'Cancel',
+    availableDevices: 'Choose your board',
+    noDeviceFound: 'No board found',
+  },
+  bluetooth: {
+    denied: 'Bluetooth access is off for RubberDeck. Turn it on in Settings.',
+    off: 'Bluetooth is off. Turn it on and connect again.',
+    unsupported: 'This device has no Bluetooth. Choose Demo to try the app.',
+  },
   transports: {
     'capacitor-ble': 'Bluetooth',
     'web-bluetooth': 'Bluetooth',

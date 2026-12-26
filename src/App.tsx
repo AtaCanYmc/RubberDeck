@@ -9,6 +9,8 @@ import { PresentationPanel } from './components/panels/PresentationPanel';
 import { SecurityPanel } from './components/panels/SecurityPanel';
 import { TextConsolePanel } from './components/panels/TextConsolePanel';
 import { TrackpadPanel } from './components/panels/TrackpadPanel';
+import { MESSAGES } from './i18n';
+import { syncDevicePicker, syncStatusBar } from './services/nativeShell';
 import { useDeckStore } from './store/useDeckStore';
 
 export function App() {
@@ -23,10 +25,12 @@ export function App() {
     document
       .querySelector('meta[name="theme-color"]')
       ?.setAttribute('content', getComputedStyle(root).getPropertyValue('--canvas').trim());
+    syncStatusBar(theme);
   }, [theme]);
 
   useEffect(() => {
     document.documentElement.lang = locale;
+    syncDevicePicker(MESSAGES[locale].picker);
   }, [locale]);
 
   return (

@@ -1,0 +1,19 @@
+RubberDeck turns your iPhone or iPad into a control surface for your computer. It talks over Bluetooth to a RubberOtter or RubberOrca board plugged into a USB port. The computer sees an ordinary keyboard and mouse, so there is nothing to install on it.
+
+You need a RubberOtter or RubberOrca board. Both are open-source projects you can build yourself. Without a board, choose Demo at the top and try every panel.
+
+WHAT YOU CAN DO
+- Move the pointer, click, and scroll with the trackpad
+- Play, pause, skip, and change the volume
+- Run a presentation: next, previous, full screen, blank screen
+- Lock the computer with a press and hold
+- Store up to 16 macros on a RubberOrca board and run each with one press
+- Send text and key commands from the console and see every reply
+
+ALWAYS CLEAR
+A line at the top shows whether you are connected, the last command sent, and what went wrong if something fails. Keys light up orange only when a command goes out.
+
+PRIVATE
+No account, no ads, no tracking. The app collects no data.
+
+RubberDeck is open source under the MIT license. Use it only with computers you own or are allowed to control.

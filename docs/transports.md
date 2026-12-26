@@ -34,17 +34,16 @@ Configuration lives in `capacitor.config.ts` (`appId: io.github.atacanymc.rubber
 
 ```bash
 npx cap add android
-npx cap add ios
 npm run cap:sync
 npm run cap:open:android
 npm run cap:open:ios
 ```
 
-Capacitor 9 needs Node.js 24 or newer for these commands, and Xcode 27 or newer for iOS. The app runs on iOS 16 or newer. If `ios/` or `android/` was generated with Capacitor 8, run `npx cap migrate`, or delete the folder and add the platform again, then sync. Deleting it also removes manual edits such as the permissions below.
+Capacitor 9 needs Node.js 24 or newer for these commands, and Xcode 27 or newer for iOS. The app runs on iOS 16 or newer. `ios/` is part of the repository; do not delete or regenerate it. `android/` is not, so add it once per checkout and apply the permissions below.
 
 `npm run cap:sync` builds with `--mode capacitor`, which sets the base path to `/` and leaves out the service worker. Do not run `npx cap sync` on a plain `npm run build`: that output uses `/RubberDeck/` paths and opens as a blank screen in the native app.
 
 ### Required Native Permissions
 
 - **Android (API 31+)**: `BLUETOOTH_SCAN`, `BLUETOOTH_CONNECT`, and location permission fallback for older Android releases.
-- **iOS**: `NSBluetoothAlwaysUsageDescription` in `Info.plist`.
+- **iOS**: `NSBluetoothAlwaysUsageDescription`, already set in `Info.plist` and translated in `ios/App/App/*.lproj/`.

@@ -19,6 +19,17 @@ export const de: Messages = {
   navAutomate: 'Automatisieren',
   navBoard: 'Board',
   needsOrca: 'Dafür ist ein RubberOrca nötig. Wenn das dein Board ist, wähle es oben aus.',
+  picker: {
+    scanning: 'Board wird gesucht…',
+    cancel: 'Abbrechen',
+    availableDevices: 'Board auswählen',
+    noDeviceFound: 'Kein Board gefunden',
+  },
+  bluetooth: {
+    denied: 'RubberDeck darf Bluetooth nicht nutzen. Erlaube es in den Einstellungen.',
+    off: 'Bluetooth ist aus. Schalte es ein und verbinde erneut.',
+    unsupported: 'Dieses Gerät hat kein Bluetooth. Wähle Demo zum Ausprobieren.',
+  },
   transports: {
     'capacitor-ble': 'Bluetooth',
     'web-bluetooth': 'Bluetooth',
