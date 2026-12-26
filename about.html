@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#e3e6e6" />
+    <title>About RubberDeck: wireless control for RubberOtter and RubberOrca</title>
+    <meta name="description" content="Use a phone or browser tab as the trackpad, media remote, slide clicker and command console for a RubberOtter or RubberOrca USB HID board." />
+    <link rel="canonical" href="https://atacanymc.github.io/RubberDeck/about.html" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://atacanymc.github.io/RubberDeck/about.html" />
+    <meta property="og:title" content="RubberDeck: wireless control for RubberOtter and RubberOrca" />
+    <meta property="og:description" content="Trackpad, media remote, slide clicker and command console for open-source USB HID boards." />
+    <meta property="og:image" content="https://atacanymc.github.io/RubberDeck/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="RubberDeck running in a browser, connected to a mock device" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="/src/site/about.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="bar wrap">
+      <a class="brand" href="./about.html">
+        <img src="/favicon.svg" alt="" width="32" height="32" />
+        RubberDeck
+      </a>
+      <nav aria-label="Site">
+        <a href="#boards">Boards</a>
+        <a href="#connect">Browsers</a>
+        <a href="https://github.com/AtaCanYmc/RubberDeck/blob/main/docs/README.md">Docs</a>
+        <a href="https://github.com/AtaCanYmc/RubberDeck">GitHub</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero wrap">
+        <div>
+          <h1>Your phone is the control surface.</h1>
+          <p class="lede">
+            RubberDeck drives a RubberOtter or RubberOrca board over Bluetooth or USB. The board
+            is the keyboard and mouse your computer sees. RubberDeck is where you press the buttons.
+          </p>
+          <p class="actions">
+            <a class="key" href="./">Open the deck</a>
+            <a class="plain" href="https://youtu.be/5-odyMa4obA">Watch the demo</a>
+          </p>
+          <p class="note">No board yet? Choose Mock as the transport and every panel works against a simulated device.</p>
+        </div>
+        <img class="phone" src="./docs/images/deck-mobile.webp" width="780" height="1688" alt="RubberDeck on a phone, showing a grid of sixteen macro keys" />
+      </section>
+
+      <section class="wire" aria-labelledby="wire-title">
+        <div class="wrap">
+          <h2 id="wire-title">Type a command, read the bytes</h2>
+          <p>This runs the same encoder and validator as the deck. Nothing is sent anywhere.</p>
+          <noscript><p>Turn on JavaScript to use the encoder.</p></noscript>
+          <form id="encoder" hidden>
+            <div class="fields">
+              <label class="grow">Command
+                <input id="command" type="text" maxlength="160" spellcheck="false" autocomplete="off" autocapitalize="off" value="type &quot;hello&quot; &amp;&amp; enter" />
+              </label>
+              <label>Board
+                <select id="profile"></select>
+              </label>
+            </div>
+            <p class="samples">
+              <button type="button" data-command="jiggler toggle">jiggler toggle</button>
+              <button type="button" data-command="macro run m0">macro run m0</button>
+              <button type="button" data-command="layout tr_q">layout tr_q</button>
+            </p>
+            <p id="status" class="status" role="status"></p>
+            <ol id="frame" class="frame" aria-label="Encoded frame"></ol>
+          </form>
+        </div>
+      </section>
+
+      <section class="wrap panels" aria-labelledby="panels-title">
+        <h2 id="panels-title">What you can control</h2>
+        <img src="./docs/images/deck-console.webp" width="2400" height="1520" loading="lazy" alt="The console panel after sending a git status command, with the device acknowledgement in the log" />
+        <dl>
+          <div><dt>Trackpad</dt><dd>Move, click and scroll, with adjustable gain.</dd></div>
+          <div><dt>Media</dt><dd>Play, pause, skip, change volume and mute.</dd></div>
+          <div><dt>Slides</dt><dd>Next, previous, fullscreen and blank screen.</dd></div>
+          <div><dt>Security</dt><dd>Lock the computer, show the desktop or toggle the mouse jiggler.</dd></div>
+          <div><dt>Console</dt><dd>Send typed commands, chain them, and read each reply in the log.</dd></div>
+          <div><dt>Macros</dt><dd>Save and run up to sixteen macros on RubberOrca.</dd></div>
+          <div><dt>Device</dt><dd>Set the keyboard layout, Bluetooth name and passkey on RubberOrca.</dd></div>
+          <div><dt>Firmware</dt><dd>Links to the flashers. RubberDeck never writes firmware itself.</dd></div>
+        </dl>
+      </section>
+
+      <section class="wrap" id="boards" aria-labelledby="boards-title">
+        <h2 id="boards-title">Pick a board</h2>
+        <div class="scroll" tabindex="0" role="region" aria-labelledby="boards-title">
+          <table>
+            <thead><tr><td></td><th scope="col">RubberOtter</th><th scope="col">RubberOrca</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Chip</th><td>ATmega32U4 with HM-10 or ESP32</td><td>ESP32-S3</td></tr>
+              <tr><th scope="row">Longest command</th><td>384 bytes</td><td>1024 bytes</td></tr>
+              <tr><th scope="row">Keyboard, mouse, media, jiggler</th><td>Yes</td><td>Yes</td></tr>
+              <tr><th scope="row">Macros stored on the board</th><td>No</td><td>16</td></tr>
+              <tr><th scope="row">Keyboard layouts</th><td>US</td><td>US, Turkish Q</td></tr>
+              <tr><th scope="row">Bluetooth name and passkey</th><td>Fixed</td><td>Configurable</td></tr>
+              <tr><th scope="row">Get it running</th><td><a href="https://atacanymc.github.io/RubberOtter/">Flash RubberOtter</a></td><td><a href="https://atacanymc.github.io/RubberOrca/">Flash RubberOrca</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="wrap" id="connect" aria-labelledby="connect-title">
+        <h2 id="connect-title">Where it connects</h2>
+        <div class="scroll" tabindex="0" role="region" aria-labelledby="connect-title">
+          <table>
+            <thead><tr><td></td><th scope="col">Bluetooth</th><th scope="col">USB</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Chrome, Edge or Opera on desktop</th><td>Yes</td><td>Yes</td></tr>
+              <tr><th scope="row">Chrome on Android</th><td>Yes</td><td>No</td></tr>
+              <tr><th scope="row">Safari on iPhone and iPad</th><td>Needs the native build</td><td>No</td></tr>
+              <tr><th scope="row">Native build, Android or iOS</th><td>Yes</td><td>No</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">The native apps are built from source for now. The <a href="https://github.com/AtaCanYmc/RubberDeck/blob/main/docs/getting-started.md#build-the-mobile-app">mobile build guide</a> has the steps.</p>
+      </section>
+
+      <section class="wrap private" aria-labelledby="private-title">
+        <h2 id="private-title">Commands stay between you and the board</h2>
+        <p>There is no account, analytics or server in the middle. After the first visit the deck also opens offline. Read the <a href="./privacy.html">privacy policy</a> or the <a href="https://github.com/AtaCanYmc/RubberDeck">source</a>.</p>
+        <a class="key" href="./">Open the deck</a>
+      </section>
+    </main>
+
+    <footer class="wrap">
+      <p>RubberDeck is MIT licensed.</p>
+      <nav aria-label="Footer">
+        <a href="https://github.com/AtaCanYmc/RubberDeck/blob/main/docs/troubleshooting.md">Troubleshooting</a>
+        <a href="https://github.com/AtaCanYmc/RubberDeck/issues">Issues</a>
+        <a href="./privacy.html">Privacy</a>
+      </nav>
+    </footer>
+    <script type="module" src="/src/site/about.ts"></script>
+  </body>
+</html>
