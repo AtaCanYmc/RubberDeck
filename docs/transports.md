@@ -40,6 +40,8 @@ npm run cap:open:android
 npm run cap:open:ios
 ```
 
+`npm run cap:sync` builds with `--mode capacitor`, which sets the base path to `/` and leaves out the service worker. Do not run `npx cap sync` on a plain `npm run build`: that output uses `/RubberDeck/` paths and opens as a blank screen in the native app.
+
 ### Required Native Permissions
 
 - **Android (API 31+)**: `BLUETOOTH_SCAN`, `BLUETOOTH_CONNECT`, and location permission fallback for older Android releases.

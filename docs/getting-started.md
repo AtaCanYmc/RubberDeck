@@ -66,3 +66,5 @@ npm run cap:open:ios
 ```
 
 For Android, use `npx cap add android` and `npm run cap:open:android`. Add the [native permissions](app-store-review.md) before running on a device.
+
+Run `npm run cap:sync` again after every web change. It makes a native-specific build; the output of `npm run build` is for GitHub Pages and opens as a blank screen in the native app.

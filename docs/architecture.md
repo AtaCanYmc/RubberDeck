@@ -42,3 +42,5 @@ Vite builds two HTML entries into `dist/`, which GitHub Pages serves under `/Rub
 | `about.html` | `/RubberDeck/about.html` | Product page. Its encoder imports `src/protocol/` directly, so it cannot drift from the deck. |
 
 The deck stays at the root so installed PWAs keep their start URL. `about.html` is excluded from the service worker precache and from its navigation fallback in `vite.config.ts`.
+
+The native build uses the Vite mode `capacitor` (`npm run cap:sync`). Its base path is `/` because Capacitor serves `dist/` from the webview root, and it has no service worker because the app already bundles its assets.

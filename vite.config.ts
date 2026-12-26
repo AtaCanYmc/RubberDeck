@@ -4,11 +4,14 @@ import tailwindcss from '@tailwindcss/vite';
 import { VitePWA } from 'vite-plugin-pwa';
 
 export default defineConfig(({ mode }) => ({
+  // GitHub Pages serves the app under /RubberDeck/. Capacitor (mode "capacitor") serves dist from the webview root.
   base: mode === 'production' ? '/RubberDeck/' : '/',
   plugins: [
     react(),
     tailwindcss(),
     VitePWA({
+      // Native apps bundle their assets; a service worker would keep serving the old ones after an app update.
+      disable: mode === 'capacitor',
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg'],
       manifest: {
