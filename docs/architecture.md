@@ -25,12 +25,22 @@ RubberDeck separates hardware wire protocol logic, transport I/O, client state, 
 
 ## UI Design System (`src/components/ui/`)
 
-Reusable tactile primitives encapsulate surface styling and active feedback without coupling to transport state:
+Each panel is one molded body (`.deck`) cut into keys by 3px seams. The rules behind it:
 
-- `HardwareCard.tsx`: Layered matte graphite containers (`#121215` / `#18181B`) with `1px` hairline borders and top inner bevels.
-- `TactileButton.tsx`: Physical press-state buttons (`default`, `signal`, `ghost`, `danger`, `keycap`) aligned with `triggerHaptic`.
-- `StatusLed.tsx`: Physical 4px to 6px state indicators (`green`, `amber`, `red`, `signal`, `off`).
-- `SectionLabel.tsx`: Monospace hardware legend header with optional telemetry slot.
+- **Signal orange means a command is going to the computer.** It appears on a pressed key while a board is connected, on the hold-to-lock progress, and in the status line. Do not use it for decoration. The dot in the logo is the one exception.
+- **One primary key per body.** It uses `primary` (bone in dark, petrol in light), which also marks the current selection.
+- **Tokens only.** Colors live in `src/index.css` as `:root` (dark) and `html.light` values, mapped to Tailwind names such as `bg-plate` and `text-ink-2`. Components contain no hex values and no theme conditions.
+- **Archivo for the interface, JetBrains Mono for commands and logs.**
+- **Every visible string is in `src/i18n/`.** Protocol and validation errors are still English.
+
+Primitives in `src/components/ui/`:
+
+- `Key.tsx`: A segment of a `.deck` body that sends one command.
+- `Button.tsx`: Standalone actions (`primary`, `secondary`, `quiet`).
+- `Segmented.tsx`: A choice between two or more exclusive options.
+- `PanelHeader.tsx`: Panel title with an optional one-line description.
+
+The status line in `Header.tsx` reports whether presses reach the computer, the last command sent, and the last error. On phones, `NavBar.tsx` shows four panels and puts the rest, plus settings, in the **More** sheet.
 
 ## Site Entries
 

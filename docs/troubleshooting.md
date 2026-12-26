@@ -8,7 +8,7 @@ Open **Console** first. Its log records connection errors, sent commands, and ev
 
 | Symptom | Cause | Fix |
 | :--- | :--- | :--- |
-| Only **Mock** is listed | The browser has no Web Bluetooth or Web Serial, or the page is not on HTTPS or `localhost` | Use a [supported browser](transports.md#transport-matrix). On iOS, use the [native build](getting-started.md#build-the-mobile-app). |
+| Only **Demo** is listed | The browser has no Web Bluetooth or Web Serial, or the page is not on HTTPS or `localhost` | Use a [supported browser](transports.md#transport-matrix). On iOS, use the [native build](getting-started.md#build-the-mobile-app). |
 | The Bluetooth prompt lists no devices | RubberDeck only shows devices that advertise service `0xFFE0` | Check that the board is powered, flashed, in range, and not connected to another client. |
 | USB connection fails to open | Another program holds the serial port | Close serial monitors, IDEs, and flasher tabs, then connect again. |
 | The connection drops | The board lost power or moved out of range | Press **Connect** again. There is no automatic reconnect yet. |

@@ -1,5 +1,4 @@
 import { useEffect } from 'react';
-import { AlertTriangle } from 'lucide-react';
 import { Header } from './components/layout/Header';
 import { NavBar } from './components/layout/NavBar';
 import { DeviceConfigPanel } from './components/panels/DeviceConfigPanel';
@@ -14,45 +13,38 @@ import { useDeckStore } from './store/useDeckStore';
 
 export function App() {
   const activeTab = useDeckStore((s) => s.activeTab);
-  const lastError = useDeckStore((s) => s.lastError);
+  const isConnected = useDeckStore((s) => s.connectionState === 'connected');
+  const locale = useDeckStore((s) => s.locale);
   const theme = useDeckStore((s) => s.theme);
 
   useEffect(() => {
     const root = document.documentElement;
     root.classList.toggle('light', theme === 'light');
-    root.classList.toggle('dark', theme === 'dark');
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute('content', getComputedStyle(root).getPropertyValue('--canvas').trim());
   }, [theme]);
 
+  useEffect(() => {
+    document.documentElement.lang = locale;
+  }, [locale]);
+
   return (
-    <div className="flex min-h-dvh flex-col bg-[#09090B] text-zinc-100">
+    <div data-live={isConnected} className="min-h-dvh">
       <Header />
 
-      {lastError && (
-        <div
-          role="alert"
-          className="border-b border-red-500/25 bg-red-950/40 px-4 py-2 font-mono text-xs text-red-200"
-        >
-          <div className="mx-auto flex max-w-6xl items-center gap-2">
-            <AlertTriangle className="h-3.5 w-3.5 shrink-0 text-red-400" />
-            <span className="truncate">{lastError}</span>
-          </div>
-        </div>
-      )}
-
-      <div className="mx-auto flex w-full max-w-6xl flex-1">
+      <div className="px-safe mx-auto flex max-w-6xl">
         <NavBar />
 
-        <main className="min-w-0 flex-1 px-4 pt-5 pb-28 sm:px-6 md:py-7 md:pb-10">
-          <div key={activeTab} className="panel-enter mx-auto max-w-3xl">
-            {activeTab === 'trackpad' && <TrackpadPanel />}
-            {activeTab === 'media' && <MediaPanel />}
-            {activeTab === 'presentation' && <PresentationPanel />}
-            {activeTab === 'security' && <SecurityPanel />}
-            {activeTab === 'console' && <TextConsolePanel />}
-            {activeTab === 'macros' && <MacroPanel />}
-            {activeTab === 'device' && <DeviceConfigPanel />}
-            {activeTab === 'firmware' && <FirmwareLinksPanel />}
-          </div>
+        <main className="min-w-0 flex-1 pt-6 pb-[calc(6.5rem+env(safe-area-inset-bottom))] md:py-8 md:pl-8">
+          {activeTab === 'trackpad' && <TrackpadPanel />}
+          {activeTab === 'media' && <MediaPanel />}
+          {activeTab === 'presentation' && <PresentationPanel />}
+          {activeTab === 'security' && <SecurityPanel />}
+          {activeTab === 'console' && <TextConsolePanel />}
+          {activeTab === 'macros' && <MacroPanel />}
+          {activeTab === 'device' && <DeviceConfigPanel />}
+          {activeTab === 'firmware' && <FirmwareLinksPanel />}
         </main>
       </div>
     </div>

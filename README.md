@@ -35,8 +35,8 @@ RubberDeck turns a phone or browser tab into the control surface for [RubberOtte
 ## Try It Without Hardware
 
 1. Open the [live deck](https://atacanymc.github.io/RubberDeck/).
-2. Choose **Mock** in the transport selector and press **Connect**.
-3. Open **Console** and press **Send Framed Packet**. The log shows the command, then `ACK seq=1 status=OK`.
+2. Choose **Demo** in the connection selector and press **Connect**.
+3. Open **Console** and press **Send command**. The log shows the command, then `ACK seq=1 status=OK`.
 
 The mock transport answers in memory with the same 6-byte acknowledgement a board sends. To use a real board, follow [Getting Started](docs/getting-started.md).
 
@@ -121,7 +121,7 @@ RubberDeck/
 │   ├── components/
 │   │   ├── layout/           # Header.tsx, NavBar.tsx
 │   │   ├── panels/           # DeviceConfig, FirmwareLinks, Macro, Media, Presentation, Security, TextConsole, Trackpad
-│   │   └── ui/               # HardwareCard, SectionLabel, StatusLed, TactileButton
+│   │   └── ui/               # Key, Button, Segmented, PanelHeader
 │   ├── hooks/                # useDeviceConnection.ts, useCommandQueue.ts
 │   ├── i18n/                 # Locale files (en, tr, de, fr, es)
 │   ├── protocol/             # Pure TypeScript codec, byteMap, constants, profiles, commandValidator, commandQueue

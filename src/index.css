@@ -1,370 +1,341 @@
 @import "tailwindcss";
 
+/* Phones held sideways: let the header scroll away. */
+@custom-variant short (@media (max-height: 30rem));
+
+/*
+ * Design tokens. Components only use these names, so a theme is one block of values.
+ * Signal orange has one meaning: something is going to the computer.
+ */
 @layer base {
   :root {
     color-scheme: dark;
-    accent-color: #ff5500;
-    --canvas: #09090b;
-    --canvas-elev: #0c0c0e;
-    --surface: #121215;
-    --surface-2: #18181b;
-    --surface-3: #202025;
-    --hairline: rgba(255, 255, 255, 0.08);
-    --hairline-strong: rgba(255, 255, 255, 0.14);
-    --bevel-top: inset 0 1px 0 rgba(255, 255, 255, 0.06);
-    --signal: #ff5500;
-    --signal-hover: #ff6a1f;
-    --signal-dim: rgba(255, 85, 0, 0.14);
-    --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    --canvas: #0b1a20;
+    --seam: #071318;
+    --plate: #132830;
+    --key: #1a333c;
+    --key-hover: #22404a;
+    --line: #2a4650;
+    --field: #0a171c;
+    --ink: #eef3f2;
+    --ink-2: #a9bcc0;
+    --ink-3: #8aa0a6;
+    --primary: #f3f5f0;
+    --primary-hover: #ffffff;
+    --on-primary: #0b1a20;
+    --signal: #ff6a2b;
+    --signal-text: #ff8a57;
+    --on-signal: #1d0a02;
+    --ok: #5ad6aa;
+    --warn: #f3bd58;
+    --danger: #ff8f80;
+    --focus: #7fd6e4;
   }
 
-  html {
-    background-color: var(--canvas);
-    color: #f4f4f5;
-    font-family: var(--font-sans), sans-serif;
-    overscroll-behavior-y: none;
-    -webkit-tap-highlight-color: transparent;
+  html.light {
+    color-scheme: light;
+    --canvas: #dfe6e6;
+    --seam: #bccaca;
+    --plate: #eef2f1;
+    --key: #f8faf9;
+    --key-hover: #ffffff;
+    --line: #bccaca;
+    --field: #ffffff;
+    --ink: #0b1a20;
+    --ink-2: #41545a;
+    --ink-3: #526469;
+    --primary: #0f262e;
+    --primary-hover: #1a3a45;
+    --on-primary: #f8faf9;
+    --signal: #ff6a2b;
+    --signal-text: #a83600;
+    --on-signal: #1d0a02;
+    --ok: #0b6b4c;
+    --warn: #7a4e00;
+    --danger: #a92a1a;
+    --focus: #00687a;
   }
 
+  html,
   body {
     margin: 0;
-    min-height: 100dvh;
-    background-color: var(--canvas);
-    color: #f4f4f5;
-    font-family: var(--font-sans), sans-serif;
+    overflow-x: clip;
     overscroll-behavior-y: none;
-    position: relative;
-  }
-
-  /* Subtle anodized polycarbonate / aluminum grain overlay */
-  body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 0;
-    opacity: 0.028;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
-
-  #root {
-    position: relative;
-    z-index: 1;
-  }
-
-  code,
-  pre,
-  .font-mono {
-    font-family: var(--font-mono), monospace;
+    background-color: var(--canvas);
+    color: var(--ink);
+    -webkit-tap-highlight-color: transparent;
   }
 
   button:not(:disabled),
   a[href],
   select:not(:disabled),
-  input[type="range"]:not(:disabled) {
+  input[type="range"] {
     cursor: pointer;
   }
 
-  button:disabled,
-  select:disabled,
-  input:disabled {
+  :disabled {
     cursor: not-allowed;
   }
 
+  button,
+  a,
+  select,
+  input {
+    touch-action: manipulation;
+  }
+
   :focus-visible {
-    outline: 2px solid var(--signal);
+    outline: 2px solid var(--focus);
     outline-offset: 2px;
   }
 }
 
-/* Hardware surface and tactile utilities */
-.hw-surface {
-  background-color: var(--surface);
-  border: 1px solid var(--hairline);
-  box-shadow: var(--bevel-top);
+@theme inline {
+  --font-sans: "Archivo Variable", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  --color-canvas: var(--canvas);
+  --color-seam: var(--seam);
+  --color-plate: var(--plate);
+  --color-key: var(--key);
+  --color-key-hover: var(--key-hover);
+  --color-line: var(--line);
+  --color-field: var(--field);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-on-primary: var(--on-primary);
+  --color-signal: var(--signal);
+  --color-signal-text: var(--signal-text);
+  --color-on-signal: var(--on-signal);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-danger: var(--danger);
 }
 
-.hw-surface-elevated {
-  background-color: var(--surface-2);
-  border: 1px solid var(--hairline-strong);
-  box-shadow: var(--bevel-top), 0 8px 24px -12px rgba(0, 0, 0, 0.75);
-}
-
-.hw-keycap {
-  background: linear-gradient(180deg, #1b1b20 0%, #141418 100%);
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    inset 0 -2px 0 rgba(0, 0, 0, 0.55),
-    0 2px 6px rgba(0, 0, 0, 0.45);
-  transition: transform 90ms cubic-bezier(0.2, 0.8, 0.2, 1),
-    border-color 140ms ease,
-    box-shadow 90ms ease,
-    background-color 140ms ease;
-}
-
-.hw-keycap:hover:not(:disabled) {
-  border-color: rgba(255, 255, 255, 0.18);
-  background: linear-gradient(180deg, #212127 0%, #17171c 100%);
-}
-
-.hw-keycap:active:not(:disabled) {
-  transform: scale(0.97) translateY(1px);
-  box-shadow:
-    inset 0 2px 4px rgba(0, 0, 0, 0.65),
-    inset 0 1px 0 rgba(255, 255, 255, 0.03);
-}
-
-.hw-keycap-signal {
-  background: linear-gradient(180deg, #ff6214 0%, #e64d00 100%);
-  border: 1px solid rgba(255, 130, 68, 0.55);
-  color: #09090b;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.28),
-    inset 0 -2px 0 rgba(0, 0, 0, 0.35),
-    0 4px 16px -4px rgba(255, 85, 0, 0.4);
-  transition: transform 90ms cubic-bezier(0.2, 0.8, 0.2, 1),
-    filter 140ms ease,
-    box-shadow 90ms ease;
-}
-
-.hw-keycap-signal:hover:not(:disabled) {
-  filter: brightness(1.06);
-}
-
-.hw-keycap-signal:active:not(:disabled) {
-  transform: scale(0.97) translateY(1px);
-  box-shadow:
-    inset 0 2px 4px rgba(0, 0, 0, 0.45),
-    0 1px 4px rgba(255, 85, 0, 0.25);
-}
-
-.trackpad-grid {
-  background-color: #0d0d10;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px);
-  background-size: 18px 18px;
-}
-
-.hazard-stripe {
-  background-image: repeating-linear-gradient(
-    -45deg,
-    rgba(245, 158, 11, 0.08),
-    rgba(245, 158, 11, 0.08) 8px,
-    transparent 8px,
-    transparent 16px
-  );
-}
-
-.pt-safe {
-  padding-top: env(safe-area-inset-top, 0px);
-}
-
-.pb-safe {
-  padding-bottom: env(safe-area-inset-bottom, 0px);
-}
-
-/* Branded customizable <select> (progressive enhancement) */
-.hw-select,
-.hw-select::picker(select) {
-  appearance: base-select;
-}
-
-.hw-select {
-  align-items: center;
-  gap: 0.375rem;
-}
-
-.hw-select::picker(select) {
-  background-color: var(--surface);
-  color: #f4f4f5;
-  border: 1px solid var(--hairline-strong);
-  border-radius: 0.625rem;
-  padding: 0.25rem;
-  margin-block-start: 0.375rem;
-  box-shadow: var(--bevel-top), 0 12px 28px -8px rgba(0, 0, 0, 0.85);
-}
-
-.hw-select::picker-icon {
-  color: #a1a1aa;
-  font-size: 0.65rem;
-}
-
-.hw-select option {
-  padding: 0.45rem 0.625rem;
-  border-radius: 0.375rem;
-  color: #e4e4e7;
-  font-family: var(--font-mono), monospace;
-  font-size: 0.75rem;
-  cursor: pointer;
-}
-
-.hw-select option:hover,
-.hw-select option:focus-visible {
-  background-color: var(--surface-3);
-  color: #fafafa;
-}
-
-.hw-select option::checkmark {
-  color: var(--signal);
-}
-
-/* Standardized accessible scrollbars with >= 3:1 thumb contrast */
-.hw-scroller {
-  --scrollbar-thumb: #71717a;
-  --scrollbar-track: #0a0a0d;
-  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
-}
-
-@supports not (scrollbar-color: auto) {
-  .hw-scroller::-webkit-scrollbar {
-    width: 10px;
-    height: 10px;
+@layer components {
+  /* One molded body. Keys sit edge to edge; the gap between them is the seam. */
+  .deck {
+    display: grid;
+    gap: 3px;
+    overflow: hidden;
+    border: 3px solid var(--seam);
+    border-radius: 1.625rem;
+    background-color: var(--seam);
   }
 
-  .hw-scroller::-webkit-scrollbar-thumb {
-    background: var(--scrollbar-thumb);
-    border-radius: 9999px;
-    border: 2px solid var(--scrollbar-track);
+  .key {
+    border-radius: 0.3rem;
+    background-color: var(--key);
+    color: var(--ink);
+    transition: background-color 120ms ease-out, color 120ms ease-out;
+    user-select: none;
+    -webkit-user-select: none;
   }
 
-  .hw-scroller::-webkit-scrollbar-track {
-    background: var(--scrollbar-track);
+  .key:focus-visible {
+    outline-offset: -4px;
+  }
+
+  .key-primary {
+    background-color: var(--primary);
+    color: var(--on-primary);
+  }
+
+  .key-primary:focus-visible {
+    outline-color: var(--signal);
+  }
+
+  .key:active:not(:disabled) {
+    background-color: var(--plate);
+    transition-duration: 0ms;
+  }
+
+  .key-primary:active:not(:disabled) {
+    background-color: var(--ink-2);
+  }
+
+  /* Pressing a key lights it only while a board is connected and the press is really sent. */
+  [data-live="true"] .key-send:active:not(:disabled) {
+    background-color: var(--signal);
+    color: var(--on-signal);
+  }
+
+  @media (hover: hover) {
+    .key:hover:not(:active, :disabled) {
+      background-color: var(--key-hover);
+    }
+
+    .key-primary:hover:not(:active, :disabled) {
+      background-color: var(--primary-hover);
+    }
+  }
+
+  .field {
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+    background-color: var(--field);
+    color: var(--ink);
+  }
+
+  .field::placeholder {
+    color: var(--ink-3);
+  }
+
+  .field:focus-visible {
+    border-color: var(--focus);
+    outline-offset: 0;
+  }
+
+  .field-code {
+    field-sizing: content;
+    resize: vertical;
+    min-block-size: 5.5rem;
+    max-block-size: 16rem;
+  }
+
+  .select,
+  .select::picker(select) {
+    appearance: base-select;
+  }
+
+  .select {
+    align-items: center;
+    gap: 0.375rem;
+  }
+
+  .select::picker(select) {
+    margin-block-start: 0.375rem;
+    padding: 0.25rem;
+    border: 1px solid var(--line);
+    border-radius: 0.875rem;
+    background-color: var(--plate);
+    color: var(--ink);
+    box-shadow: 0 16px 32px -12px rgb(0 0 0 / 0.5);
+  }
+
+  .select::picker-icon {
+    color: var(--ink-3);
+    font-size: 0.65rem;
+  }
+
+  .select option {
+    padding: 0.625rem 0.75rem;
+    border-radius: 0.625rem;
+    font-size: 0.875rem;
+  }
+
+  .select option:hover,
+  .select option:focus-visible {
+    background-color: var(--key-hover);
+  }
+
+  .range {
+    height: 2rem;
+    appearance: none;
+    background: transparent;
+  }
+
+  .range::-webkit-slider-runnable-track {
+    height: 0.375rem;
+    border-radius: 999px;
+    background: linear-gradient(to right, var(--ink) var(--fill), var(--line) var(--fill));
+  }
+
+  .range::-moz-range-track {
+    height: 0.375rem;
+    border-radius: 999px;
+    background: var(--line);
+  }
+
+  .range::-moz-range-progress {
+    height: 0.375rem;
+    border-radius: 999px;
+    background: var(--ink);
+  }
+
+  .range::-webkit-slider-thumb {
+    width: 1.375rem;
+    height: 1.375rem;
+    margin-top: -0.5rem;
+    appearance: none;
+    border: 3px solid var(--canvas);
+    border-radius: 999px;
+    background: var(--ink);
+  }
+
+  .range::-moz-range-thumb {
+    width: 1rem;
+    height: 1rem;
+    border: 3px solid var(--canvas);
+    border-radius: 999px;
+    background: var(--ink);
+  }
+
+  .scroller {
+    scrollbar-color: var(--ink-3) transparent;
+  }
+
+  .sheet {
+    width: 100%;
+    max-width: 32rem;
+    max-height: 88dvh;
+    margin: auto auto 0;
+    border-radius: 1.625rem 1.625rem 0 0;
+    background-color: var(--plate);
+    color: var(--ink);
+  }
+
+  .sheet::backdrop {
+    background-color: rgb(3 10 13 / 0.6);
+  }
+
+  .sheet[open] {
+    animation: sheet-in 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  /* Answers a press: the status line lights once, in signal only if the command was sent. */
+  .sent {
+    animation: flash 700ms ease-out;
+    --flash: var(--signal-text);
+  }
+
+  .not-sent {
+    animation: flash 700ms ease-out;
+    --flash: var(--warn);
   }
 }
 
-/* Auto-sizing textareas with vertical resize fallback */
-.hw-textarea {
-  field-sizing: content;
-  resize: vertical;
-  min-block-size: 4.5rem;
-  max-block-size: 14rem;
-}
-
-@keyframes panelIn {
+@keyframes sheet-in {
   from {
+    transform: translateY(2.5rem);
     opacity: 0;
-    transform: translateY(4px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
   }
 }
 
-.panel-enter {
-  animation: panelIn 180ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+@keyframes flash {
+  from {
+    color: var(--flash);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .panel-enter {
+  .sheet[open],
+  .sent,
+  .not-sent {
     animation: none;
   }
-
-  .hw-keycap:active:not(:disabled),
-  .hw-keycap-signal:active:not(:disabled) {
-    transform: none;
-  }
 }
 
-/* Light mode overrides */
-html.light {
-  color-scheme: light;
-  --canvas: #f4f4f5;
-  --canvas-elev: #ffffff;
-  --surface: #ffffff;
-  --surface-2: #e4e4e7;
-  --surface-3: #d4d4d8;
-  --hairline: rgba(9, 9, 11, 0.1);
-  --hairline-strong: rgba(9, 9, 11, 0.18);
-  --bevel-top: inset 0 1px 0 rgba(255, 255, 255, 0.7);
-  background-color: var(--canvas);
-  color: #18181b;
+@utility pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
 }
 
-html.light body,
-html.light .bg-\[\#09090B\],
-html.light .bg-\[\#09090B\]\/90 {
-  background-color: var(--canvas);
-  color: #18181b;
+@utility pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
-html.light .bg-\[\#121215\],
-html.light .bg-\[\#141418\] {
-  background-color: var(--surface);
-}
-
-html.light .bg-\[\#18181B\],
-html.light .bg-\[\#202025\] {
-  background-color: var(--surface-2);
-}
-
-html.light .text-zinc-100,
-html.light .text-zinc-200 {
-  color: #18181b;
-}
-
-html.light .text-zinc-400,
-html.light .text-zinc-500 {
-  color: #52525b;
-}
-
-html.light .border-white\/\[0\.08\],
-html.light .border-white\/\[0\.05\],
-html.light .border-white\/\[0\.1\] {
-  border-color: var(--hairline);
-}
-
-html.light .bg-\[\#0C0C0E\],
-html.light .bg-\[\#0A0A0D\] {
-  background-color: var(--canvas-elev);
-}
-
-html.light .bg-\[\#1F1F24\],
-html.light .bg-\[\#1C1714\] {
-  background-color: var(--surface-2);
-}
-
-html.light .bg-white\/\[0\.04\],
-html.light .bg-white\/\[0\.08\] {
-  background-color: rgba(9, 9, 11, 0.05);
-}
-
-html.light .text-zinc-50,
-html.light .text-zinc-300 {
-  color: #18181b;
-}
-
-html.light .text-zinc-600,
-html.light .text-zinc-700 {
-  color: #71717a;
-}
-
-html.light .border-white\/\[0\.06\],
-html.light .border-white\/\[0\.07\],
-html.light .border-white\/\[0\.09\],
-html.light .border-white\/\[0\.16\] {
-  border-color: var(--hairline);
-}
-
-html.light .hw-keycap {
-  background: linear-gradient(180deg, #ffffff 0%, #f4f4f5 100%);
-  border-color: rgba(9, 9, 11, 0.14);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    inset 0 -2px 0 rgba(9, 9, 11, 0.08),
-    0 2px 4px rgba(9, 9, 11, 0.08);
-}
-
-/* Mobile layout & Hallmark responsiveness */
-html,
-body {
-  overflow-x: clip;
-}
-
-button,
-a,
-select,
-input {
-  touch-action: manipulation;
+@utility px-safe {
+  padding-inline: max(1rem, env(safe-area-inset-left, 0px)) max(1rem, env(safe-area-inset-right, 0px));
 }
