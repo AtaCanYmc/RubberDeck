@@ -39,7 +39,7 @@ export class MockTransport implements Transport {
   private readonly stateListeners = new Set<StateListener>();
 
   constructor(options: MockTransportOptions = {}) {
-    this.deviceName = options.deviceName ?? 'Mock HID Device';
+    this.deviceName = options.deviceName ?? 'Demo board';
     this.maxPayloadBytes = options.maxPayloadBytes ?? 1024;
     this.autoAck = options.autoAck ?? true;
     this.ackDelayMs = options.ackDelayMs ?? 5;

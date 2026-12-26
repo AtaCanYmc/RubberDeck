@@ -1,0 +1,19 @@
+RubberDeck transforme votre iPhone ou iPad en télécommande pour votre ordinateur. L’app se connecte en Bluetooth à une carte RubberOtter ou RubberOrca branchée en USB. L’ordinateur voit un clavier et une souris ordinaires : rien à y installer.
+
+Une carte RubberOtter ou RubberOrca est nécessaire. Ce sont deux projets open source à fabriquer soi-même. Sans carte, choisissez Démo en haut de l’écran et essayez tous les panneaux.
+
+CE QUE VOUS POUVEZ FAIRE
+- Déplacer le pointeur, cliquer et faire défiler avec le trackpad
+- Lire, mettre en pause, changer de piste et régler le volume
+- Piloter une présentation : suivant, précédent, plein écran, écran noir
+- Verrouiller l’ordinateur par un appui prolongé
+- Enregistrer jusqu’à 16 macros sur une carte RubberOrca et les lancer d’une pression
+- Envoyer du texte et des touches depuis la console et voir chaque réponse
+
+TOUJOURS CLAIR
+Une ligne en haut indique la connexion, la dernière commande envoyée et la cause en cas de problème. Les touches ne deviennent orange que lorsqu’une commande part.
+
+PRIVÉ
+Pas de compte, pas de publicité, pas de suivi. L’app ne collecte aucune donnée.
+
+RubberDeck est open source sous licence MIT. Utilisez-le uniquement avec des ordinateurs qui vous appartiennent ou que vous avez le droit de contrôler.

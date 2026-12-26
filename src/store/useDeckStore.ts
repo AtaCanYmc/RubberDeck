@@ -9,7 +9,7 @@ import type {
   TransportDevice,
   TransportKind,
 } from '../transport';
-import { LOCALES, MESSAGES, type Locale, type Messages } from '../i18n';
+import { MESSAGES, resolveLocale, type Locale, type Messages } from '../i18n';
 
 export type LogDirection = 'tx' | 'rx' | 'info' | 'error';
 
@@ -77,11 +77,10 @@ export const useDeckStore = create<DeckState>((set) => ({
     typeof window !== 'undefined' && window.localStorage.getItem('rubberdeck-theme') === 'light'
       ? 'light'
       : 'dark',
-  locale: (() => {
-    if (typeof window === 'undefined') return 'en';
-    const saved = window.localStorage.getItem('rubberdeck-locale');
-    return LOCALES.some((l) => l.id === saved) ? (saved as Locale) : 'en';
-  })(),
+  locale:
+    typeof window === 'undefined'
+      ? 'en'
+      : resolveLocale(window.localStorage.getItem('rubberdeck-locale'), navigator.languages),
   logs: [],
 
   setProfileId: (profileId) =>

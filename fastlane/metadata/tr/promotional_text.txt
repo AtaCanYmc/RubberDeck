@@ -1,0 +1,1 @@
+Telefonunu küçük bir USB kart üzerinden trackpad, sunum kumandası ve makro tuş takımı olarak kullan. Bilgisayara uygulama kurman gerekmez.

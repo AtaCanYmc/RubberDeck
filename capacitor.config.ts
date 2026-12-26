@@ -4,19 +4,13 @@ const config: CapacitorConfig = {
   appId: 'io.github.atacanymc.rubberdeck',
   appName: 'RubberDeck',
   webDir: 'dist',
+  // Shown behind the webview until the first paint.
+  backgroundColor: '#0b1a20',
   server: {
     androidScheme: 'https',
     iosScheme: 'capacitor',
   },
   plugins: {
-    BluetoothLe: {
-      displayStrings: {
-        scanning: 'Scanning for RubberOtter / RubberOrca devices...',
-        cancel: 'Cancel',
-        availableDevices: 'Available Devices',
-        noDeviceFound: 'No compatible device found',
-      },
-    },
     StatusBar: {
       style: 'DARK',
       backgroundColor: '#0b1a20',

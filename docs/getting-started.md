@@ -60,7 +60,6 @@ iOS Safari has no Web Bluetooth, so iPhone and iPad need the native build. It re
 git clone https://github.com/AtaCanYmc/RubberDeck.git
 cd RubberDeck
 npm ci
-npx cap add ios
 npm run cap:sync
 npm run cap:open:ios
 ```

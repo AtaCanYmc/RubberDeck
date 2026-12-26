@@ -86,7 +86,7 @@ export function Header() {
       <div className="px-safe mx-auto flex h-16 max-w-6xl items-center justify-between gap-3">
         <div className="flex min-w-0 items-center gap-2.5">
           <Mark />
-          <h1 className="text-lg font-bold tracking-tight font-stretch-[112%] max-[399px]:sr-only">
+          <h1 className="text-lg font-bold tracking-tight font-stretch-[112%] max-[429px]:sr-only">
             RubberDeck
           </h1>
         </div>

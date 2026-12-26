@@ -4,61 +4,60 @@
 
 Pre-submission configuration and review notes for shipping RubberDeck as a Capacitor 9 native app on iOS and Android.
 
-## 1. Apple App Store Review Notes (Copy-Paste Template)
+The iOS project is in `ios/`. Bundle ID, permission text, privacy manifest, icon, and launch screen are already configured. Store texts are in `fastlane/metadata/`, screenshots in `fastlane/screenshots/`, for English, Turkish, German, French, and Spanish.
+
+## 1. Submit to the App Store
+
+You need an Apple Developer Program membership, Xcode 27 or newer, and Node.js 24 or newer.
+
+1. In App Store Connect, create an app with the bundle ID `io.github.atacanymc.rubberdeck`, primary language English (U.S.), category Utilities.
+2. Run `npm ci`, `npm run cap:sync`, then `npm run cap:open:ios`.
+3. In Xcode, select the **App** target, open **Signing & Capabilities**, and choose your team.
+4. Test on an iPhone with a real board: allow Bluetooth, connect, send a command, disconnect. Then refuse the permission and check that the app says so.
+5. Select **Any iOS Device**, then **Product > Archive**, then **Distribute App > App Store Connect**.
+6. Fill in the listing from `fastlane/metadata/` and upload `fastlane/screenshots/`. `fastlane deliver` reads both folders if you use fastlane.
+7. Answer the forms below, paste the review notes, and submit.
+
+The version comes from `ios/App/Version.xcconfig`, which Release Please updates. Raise `CURRENT_PROJECT_VERSION` there for every upload of the same version.
+
+| Form | Answer |
+| :--- | :--- |
+| App Privacy | Data Not Collected |
+| Encryption | Already answered in `Info.plist` (`ITSAppUsesNonExemptEncryption` is `false`) |
+| Age rating | No to every content question; no web access, chat, ads, social media, or shared location |
+| Content rights | No third-party content |
+| Sign-in required | No |
+| EU trader status | Yours to declare. A trader's address, phone, and email are shown on the EU store page |
+| Support URL | `https://atacanymc.github.io/RubberDeck/support.html` |
+| Privacy Policy URL | `https://atacanymc.github.io/RubberDeck/privacy.html` |
+
+## 2. App Review Notes
+
+App Review cannot test the board, so attach a video of a real iPhone connecting to one and controlling a computer. The existing [demo video](https://youtu.be/5-odyMa4obA) only fits if it shows this.
 
 ```text
-RubberDeck is a Bluetooth Low Energy (BLE 5.0 GATT) companion controller for
-open-source USB HID hardware devices (RubberOtter and RubberOrca, service 0xFFE0 /
-characteristic 0xFFE1).
+RubberDeck is a Bluetooth Low Energy remote for two open-source USB boards,
+RubberOtter and RubberOrca. The board is plugged into the user's own computer and
+acts as a standard USB keyboard and mouse. The app sends it the commands the user
+presses. Nothing is installed on the computer.
 
-1. Testing Without Physical Hardware (Demo Mode):
-   - In the top telemetry bar, select "Mock" in the transport selector.
-   - Tap "Connect". The app connects to an in-memory hardware simulator that
-     replies with real 6-byte protocol ACKs.
-   - All panels (Trackpad, Media, Slides, Security, Console, Macros, and Device
-     Config) can be exercised end-to-end.
+TESTING WITHOUT A BOARD
+1. At the top, open the menu next to the Connect button and choose "Demo".
+2. Tap "Connect". The app now talks to a simulated board inside the app.
+3. Every panel works: Trackpad, Media, Slides and Macros in the bottom bar;
+   Security, Console, Device and Firmware under "More".
+4. Open More > Console to see each command and the simulated reply.
 
-2. Native Capability Justification (Guideline 4.2):
-   - iOS Safari does not expose the Web Bluetooth API. Native CoreBluetooth
-     access via @capacitor-community/bluetooth-le and native Taptic Engine
-     feedback via @capacitor/haptics are required for physical hardware control.
+BLUETOOTH
+Used only to find and control the user's board (service FFE0, characteristic FFE1).
+The permission is requested when the user taps Connect with "Bluetooth" selected.
 
-3. Hardware Demonstration Video:
-   - [Insert unlisted video URL showing iPhone connecting via BLE to RubberOrca
-     and controlling a host computer]
+VIDEO WITH REAL HARDWARE
+[Add the link]
 
-4. Privacy & Accounts:
-   - No login or account is required.
-   - Zero analytics, tracking, or outbound network requests.
-   - Privacy Policy: https://atacanymc.github.io/RubberDeck/privacy.html
-```
-
-## 2. iOS Native Requirements (After `npx cap add ios`)
-
-Add to `ios/App/App/Info.plist`:
-
-```xml
-<key>NSBluetoothAlwaysUsageDescription</key>
-<string>RubberDeck uses Bluetooth Low Energy to discover and send HID commands to nearby RubberOtter and RubberOrca hardware controllers.</string>
-```
-
-Add `ios/App/App/PrivacyInfo.xcprivacy`:
-
-```xml
-<?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<plist version="1.0">
-<dict>
-  <key>NSPrivacyTracking</key>
-  <false/>
-  <key>NSPrivacyTrackingDomains</key>
-  <array/>
-  <key>NSPrivacyCollectedDataTypes</key>
-  <array/>
-  <key>NSPrivacyAccessedAPITypes</key>
-  <array/>
-</dict>
-</plist>
+PRIVACY
+No account, analytics, ads, or tracking. The app sends nothing over the network.
+Links under More > Firmware open in Safari.
 ```
 
 ## 3. Android Native Requirements (After `npx cap add android`)

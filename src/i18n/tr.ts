@@ -19,6 +19,17 @@ export const tr: Messages = {
   navAutomate: 'Otomasyon',
   navBoard: 'Kart',
   needsOrca: 'Bunun için RubberOrca gerekir. Kartın buysa yukarıdan seç.',
+  picker: {
+    scanning: 'Kartın aranıyor…',
+    cancel: 'Vazgeç',
+    availableDevices: 'Kartını seç',
+    noDeviceFound: 'Kart bulunamadı',
+  },
+  bluetooth: {
+    denied: 'RubberDeck için Bluetooth izni kapalı. Ayarlar’dan aç.',
+    off: 'Bluetooth kapalı. Açıp yeniden bağlan.',
+    unsupported: 'Bu cihazda Bluetooth yok. Denemek için Demo’yu seç.',
+  },
   transports: {
     'capacitor-ble': 'Bluetooth',
     'web-bluetooth': 'Bluetooth',

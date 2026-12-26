@@ -19,6 +19,17 @@ export const es: Messages = {
   navAutomate: 'Automatizar',
   navBoard: 'Placa',
   needsOrca: 'Esto requiere una RubberOrca. Si es tu placa, selecciónala arriba.',
+  picker: {
+    scanning: 'Buscando tu placa…',
+    cancel: 'Cancelar',
+    availableDevices: 'Elige tu placa',
+    noDeviceFound: 'No se encontró ninguna placa',
+  },
+  bluetooth: {
+    denied: 'RubberDeck no tiene acceso a Bluetooth. Actívalo en Ajustes.',
+    off: 'Bluetooth está desactivado. Actívalo y vuelve a conectar.',
+    unsupported: 'Este dispositivo no tiene Bluetooth. Elige Demo para probar.',
+  },
   transports: {
     'capacitor-ble': 'Bluetooth',
     'web-bluetooth': 'Bluetooth',
