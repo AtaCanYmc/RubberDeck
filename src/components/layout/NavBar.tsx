@@ -112,6 +112,12 @@ export function NavBar() {
     window.scrollTo({ top: 0 });
   };
 
+  // Focus the sheet itself: Safari otherwise outlines the close button after a tap.
+  const openSheet = () => {
+    sheet.current?.showModal();
+    sheet.current?.focus();
+  };
+
   const phoneTab = (active: boolean) =>
     `flex min-w-0 flex-1 flex-col items-center gap-1 pt-2 pb-1.5 text-[0.6875rem] font-semibold font-stretch-[88%] ${
       active ? 'text-ink' : 'text-ink-3'
@@ -174,7 +180,7 @@ export function NavBar() {
             type="button"
             aria-haspopup="dialog"
             aria-current={moreActive ? 'page' : undefined}
-            onClick={() => sheet.current?.showModal()}
+            onClick={openSheet}
             className={phoneTab(moreActive)}
           >
             <span className={phoneIcon(moreActive)}>
@@ -187,8 +193,9 @@ export function NavBar() {
 
       <dialog
         ref={sheet}
+        tabIndex={-1}
         aria-label={t.more}
-        className="sheet"
+        className="sheet outline-none"
         onClick={(e) => {
           if (e.target === e.currentTarget) e.currentTarget.close();
         }}
