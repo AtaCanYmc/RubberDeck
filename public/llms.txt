@@ -4,6 +4,8 @@
 
 ## Live App & Source
 - Live PWA: https://atacanymc.github.io/RubberDeck/
+- About: https://atacanymc.github.io/RubberDeck/about.html
+- Documentation: https://github.com/AtaCanYmc/RubberDeck/blob/main/docs/README.md
 - Demo Video: https://youtu.be/5-odyMa4obA
 - Repository: https://github.com/AtaCanYmc/RubberDeck
 - Privacy Policy: https://atacanymc.github.io/RubberDeck/privacy.html

@@ -13,7 +13,7 @@ RubberDeck uses a strict verification pipeline and Conventional Commits for auto
 ```bash
 git clone https://github.com/AtaCanYmc/RubberDeck.git
 cd RubberDeck
-npm install
+npm ci
 npm run dev
 ```
 

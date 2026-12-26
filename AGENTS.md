@@ -1,6 +1,6 @@
 # AGENTS.md
 
-RubberDeck: single-package React 19 + TypeScript + Vite 6 control PWA, also wrapped as a Capacitor 8 mobile app. No monorepo/workspaces. Node >= 22, npm >= 10 (CI uses Node 22). Entry `src/main.tsx` -> `src/App.tsx`. Human-facing conventions live in [CONTRIBUTING.md](CONTRIBUTING.md); architecture in [docs/architecture.md](docs/architecture.md).
+RubberDeck: single-package React 19 + TypeScript + Vite 6 control PWA, also wrapped as a Capacitor 8 mobile app. No monorepo/workspaces. Node >= 22, npm >= 10 (CI uses Node 22). Entry `src/main.tsx` -> `src/App.tsx`. Second Vite entry `about.html` (product page, code in `src/site/`) is kept out of the PWA precache and navigation fallback. Human-facing conventions live in [CONTRIBUTING.md](CONTRIBUTING.md); architecture in [docs/architecture.md](docs/architecture.md).
 
 ## Commands (verified)
 

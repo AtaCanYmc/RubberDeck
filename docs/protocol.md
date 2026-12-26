@@ -16,11 +16,31 @@ Each framed command carries `7` bytes of framing overhead (`FRAME_OVERHEAD_BYTES
 | :--- | :--- | :--- |
 | `STX` | 1 byte | `0x02` (`PACKET_STX`) |
 | `VER` | 1 byte | `0x01` (`PROTOCOL_VERSION`) |
-| `SEQ` | 1 byte | Monotonic sequence number (`0x00`..`0xFF`) |
+| `SEQ` | 1 byte | Sequence number. Starts at `1` for each connection and wraps from `0xFF` to `0x00` |
 | `LEN_HI`, `LEN_LO` | 2 bytes | Big-endian unsigned payload byte length `N` |
 | `PAYLOAD` | `N` bytes | UTF-8 command string (`N <= profile.maxPayloadBytes`) |
-| `XOR` | 1 byte | Bitwise XOR over `VER`, `SEQ`, `LEN_HI`, `LEN_LO`, and all `PAYLOAD` bytes |
+| `XOR` | 1 byte | Bitwise XOR over the `PAYLOAD` bytes only (`computeXorChecksum`) |
 | `ETX` | 1 byte | `0x03` (`PACKET_ETX`) |
+
+### Worked Example
+
+The command `enter` sent as the first frame of a connection is 12 bytes, 5 of payload and 7 of framing:
+
+```text
+02 01 01 00 05 65 6E 74 65 72 68 03
+```
+
+| Bytes | Field |
+| :--- | :--- |
+| `02` | `STX` |
+| `01` | `VER` |
+| `01` | `SEQ` |
+| `00 05` | Payload length, 5 |
+| `65 6E 74 65 72` | `enter` in UTF-8 |
+| `68` | `65 ^ 6E ^ 74 ^ 65 ^ 72` |
+| `03` | `ETX` |
+
+The [product page](https://atacanymc.github.io/RubberDeck/about.html) has a live encoder that uses the same codec.
 
 ## 6-Byte ACK Frame
 
@@ -36,6 +56,8 @@ The hardware replies with a fixed 6-byte frame (`ACK_FRAME_LENGTH`):
 | `1` | `ACK_ERROR_CODE.INVALID_VERSION_OR_COMMAND` | Unsupported protocol version or malformed command |
 | `2` | `ACK_ERROR_CODE.PAYLOAD_OVERFLOW` | Payload exceeds hardware buffer limit |
 | `3` | `ACK_ERROR_CODE.XOR_MISMATCH` | Checksum verification failed |
+
+Framed commands are sent one at a time. The next frame waits for the matching ACK or a `3000` ms timeout. A failed command is reported and not retried. Quick commands and pointer packets have no ACK.
 
 ## Command Chaining
 

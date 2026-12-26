@@ -78,15 +78,26 @@ export function FirmwareLinksPanel() {
           <ShieldCheck className="h-4 w-4 text-emerald-400" />
           <span>Offline-only control. Zero analytics or third-party tracking.</span>
         </div>
-        <a
-          href={`${import.meta.env.BASE_URL}privacy.html`}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 font-mono text-xs text-zinc-200 underline decoration-white/25 underline-offset-4 hover:text-[#FF5500]"
-        >
-          <span>Privacy Policy</span>
-          <ExternalLink className="h-3 w-3" />
-        </a>
+        <div className="flex flex-wrap items-center gap-4">
+          <a
+            href={`${import.meta.env.BASE_URL}about.html`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 font-mono text-xs text-zinc-200 underline decoration-white/25 underline-offset-4 hover:text-[#FF5500]"
+          >
+            <span>About RubberDeck</span>
+            <ExternalLink className="h-3 w-3" />
+          </a>
+          <a
+            href={`${import.meta.env.BASE_URL}privacy.html`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 font-mono text-xs text-zinc-200 underline decoration-white/25 underline-offset-4 hover:text-[#FF5500]"
+          >
+            <span>Privacy Policy</span>
+            <ExternalLink className="h-3 w-3" />
+          </a>
+        </div>
       </HardwareCard>
     </section>
   );

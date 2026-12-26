@@ -30,6 +30,9 @@ export default defineConfig(({ mode }) => ({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
+        // The about page is a website page, not part of the offline app shell.
+        globIgnores: ['about.html', 'og.png', 'apple-touch-icon.png'],
+        navigateFallbackDenylist: [/\/about\.html$/],
         cleanupOutdatedCaches: true,
       },
     }),
@@ -37,5 +40,8 @@ export default defineConfig(({ mode }) => ({
   build: {
     outDir: 'dist',
     sourcemap: false,
+    rollupOptions: {
+      input: { main: 'index.html', about: 'about.html' },
+    },
   },
 }));

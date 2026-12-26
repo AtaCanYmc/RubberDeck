@@ -1,0 +1,361 @@
+@import "@fontsource/inter/latin-400.css";
+@import "@fontsource/inter/latin-600.css";
+@import "@fontsource/inter/latin-700.css";
+@import "@fontsource/jetbrains-mono/latin-500.css";
+
+:root {
+  --plate: #e3e6e6;
+  --ink: #10161a;
+  --slate: #47535a;
+  --line: #bcc5c7;
+  --signal: #ff5500;
+  --led: #34d399;
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--plate);
+  color: var(--ink);
+  font: 400 1.0625rem/1.6 "Inter", system-ui, sans-serif;
+}
+
+.wrap {
+  width: min(100% - 2.5rem, 70rem);
+  margin-inline: auto;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--signal);
+  outline-offset: 3px;
+}
+
+.skip {
+  position: absolute;
+  left: -999px;
+}
+
+.skip:focus {
+  left: 1rem;
+  top: 1rem;
+  z-index: 1;
+  padding: 0.5rem 1rem;
+  background: var(--ink);
+  color: #fff;
+}
+
+h1,
+h2 {
+  margin: 0;
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+h1 {
+  max-width: 11ch;
+  font-size: clamp(2.75rem, 7.2vw, 5.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+}
+
+h2 {
+  font-size: clamp(1.75rem, 3.4vw, 2.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.bar,
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  padding-block: 1.25rem;
+}
+
+.bar nav,
+footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+}
+
+.bar a,
+footer a {
+  padding-block: 0.4rem;
+}
+
+.bar nav a {
+  text-decoration: none;
+}
+
+.bar nav a:hover {
+  text-decoration: underline;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  align-items: start;
+  gap: 3rem;
+  padding-top: clamp(2rem, 6vw, 5rem);
+}
+
+.lede {
+  max-width: 34em;
+  margin: 1.75rem 0;
+  font-size: 1.2rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.75rem;
+  margin: 0 0 1.5rem;
+}
+
+.note {
+  max-width: 36em;
+  color: var(--slate);
+}
+
+/* The one keycap on the page: same press travel as the deck's own buttons. */
+.key {
+  display: inline-block;
+  padding: 0.85rem 1.5rem;
+  border-radius: 0.6rem;
+  background: var(--signal);
+  box-shadow: 0 5px 0 #a83800;
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.key:hover {
+  background: #ff6a1f;
+}
+
+.key:active {
+  box-shadow: 0 1px 0 #a83800;
+  transform: translateY(4px);
+}
+
+/* Cropped by the dark band below, like a phone standing behind a console. */
+.phone {
+  align-self: end;
+  justify-self: end;
+  width: min(100%, 19rem);
+  height: 30rem;
+  border: 10px solid var(--ink);
+  border-bottom: 0;
+  border-radius: 2.5rem 2.5rem 0 0;
+  object-fit: cover;
+  object-position: top;
+}
+
+.wire {
+  padding-block: clamp(3rem, 6vw, 5rem);
+  background: var(--ink);
+  color: #eef1f1;
+}
+
+.wire p {
+  color: #b3bec2;
+}
+
+.fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.fields label {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.grow {
+  flex: 1 1 18rem;
+}
+
+.fields input,
+.fields select {
+  width: 100%;
+  min-width: 10.5rem;
+  min-height: 3rem;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid #5d6a71;
+  border-radius: 0.4rem;
+  background: #1b2328;
+  color: #fff;
+  font: 500 1rem "JetBrains Mono", monospace;
+}
+
+.samples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+}
+
+.samples button {
+  padding: 0.4rem 0;
+  border: 0;
+  background: none;
+  color: #eef1f1;
+  font: 500 0.95rem "JetBrains Mono", monospace;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}
+
+.wire .status {
+  min-height: 1.6em;
+  color: var(--led);
+}
+
+.wire .status.bad {
+  color: #ff9b6b;
+}
+
+.frame {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem 0.9rem;
+  min-height: 6.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.frame li > span {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: #b3bec2;
+  font-size: 0.875rem;
+}
+
+.bytes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+
+.bytes b {
+  display: grid;
+  min-width: 2.35rem;
+  padding: 0.35rem 0.3rem;
+  background: #2a353b;
+  font: 500 1rem/1.35 "JetBrains Mono", monospace;
+  text-align: center;
+}
+
+.bytes i {
+  font-size: 0.8rem;
+  font-style: normal;
+}
+
+.payload .bytes b {
+  background: var(--signal);
+  color: var(--ink);
+}
+
+main > section:not(.hero, .wire) {
+  padding-top: clamp(4rem, 8vw, 6.5rem);
+}
+
+.panels > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-block: 2rem;
+  border-radius: 0.75rem;
+}
+
+dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1.5rem 2rem;
+  margin: 0;
+}
+
+dt {
+  font-weight: 600;
+}
+
+dd {
+  margin: 0;
+  color: var(--slate);
+}
+
+.scroll {
+  margin-top: 1.5rem;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  min-width: 34rem;
+  border-collapse: collapse;
+}
+
+th,
+table td {
+  padding: 0.85rem 1rem 0.85rem 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  font-weight: 600;
+}
+
+tbody th {
+  width: 36%;
+}
+
+.private p {
+  max-width: 38em;
+  margin-block: 1.25rem 1.75rem;
+}
+
+footer {
+  margin-top: 5rem;
+  border-top: 1px solid var(--line);
+}
+
+@media (max-width: 46rem) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .phone {
+    justify-self: center;
+    height: 22rem;
+  }
+
+  table {
+    min-width: 0;
+    font-size: 0.9375rem;
+  }
+}
