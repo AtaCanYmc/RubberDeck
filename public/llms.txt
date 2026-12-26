@@ -1,6 +1,6 @@
 # RubberDeck
 
-> Unified BLE 5.0 and USB CDC control PWA and Capacitor 8 mobile application for RubberOtter and RubberOrca USB HID hardware.
+> Unified BLE 5.0 and USB CDC control PWA and Capacitor 9 mobile application for RubberOtter and RubberOrca USB HID hardware.
 
 ## Live App & Source
 - Live PWA: https://atacanymc.github.io/RubberDeck/

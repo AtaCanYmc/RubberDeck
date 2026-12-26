@@ -2,7 +2,7 @@
 
 # App Store and Google Play Submission Guide
 
-Pre-submission configuration and review notes for shipping RubberDeck as a Capacitor 8 native app on iOS and Android.
+Pre-submission configuration and review notes for shipping RubberDeck as a Capacitor 9 native app on iOS and Android.
 
 ## 1. Apple App Store Review Notes (Copy-Paste Template)
 

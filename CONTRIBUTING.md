@@ -6,7 +6,7 @@ RubberDeck uses a strict verification pipeline and Conventional Commits for auto
 
 - Node.js 22 or newer
 - npm 10 or newer
-- Android Studio or Xcode only if testing Capacitor native builds
+- Node.js 24 or newer, plus Android Studio or Xcode 27 or newer, only if testing Capacitor native builds
 
 ## Local Setup
 

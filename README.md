@@ -10,7 +10,7 @@
 [![Live PWA](https://img.shields.io/badge/PWA-Live-ff5500?logo=pwa&logoColor=white)](https://atacanymc.github.io/RubberDeck/)
 [![React 19](https://img.shields.io/badge/React-19-149eca?logo=react&logoColor=white)](package.json)
 [![TypeScript 5.8](https://img.shields.io/badge/TypeScript-5.8-3178c6?logo=typescript&logoColor=white)](tsconfig.json)
-[![Capacitor 8](https://img.shields.io/badge/Capacitor-8-119eff?logo=capacitor&logoColor=white)](capacitor.config.ts)
+[![Capacitor 9](https://img.shields.io/badge/Capacitor-9-119eff?logo=capacitor&logoColor=white)](capacitor.config.ts)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 RubberDeck turns a phone or browser tab into the control surface for [RubberOtter](https://github.com/AtaCanYmc/RubberOtter) and [RubberOrca](https://github.com/AtaCanYmc/RubberOrca) USB HID boards. The board plugs into the computer as a keyboard and mouse. RubberDeck sends it commands over Bluetooth LE or USB serial.
@@ -27,7 +27,7 @@ RubberDeck turns a phone or browser tab into the control surface for [RubberOtte
 - [Quick Start](#quick-start)
 - [Protocol and Profiles](#protocol-and-profiles)
 - [Architecture](#architecture)
-- [Capacitor 8 Mobile Build](#capacitor-8-mobile-build)
+- [Capacitor 9 Mobile Build](#capacitor-9-mobile-build)
 - [Firmware Flashing](#firmware-flashing)
 - [FAQ](#faq)
 - [Governance and License](#governance-and-license)
@@ -134,7 +134,7 @@ RubberDeck/
 │   └── main.tsx              # React 19 entry point
 ├── tests/                    # Vitest unit tests for codec, validator, and command queue
 ├── about.html                # Product page entry, published at /about.html
-├── capacitor.config.ts       # Capacitor 8 Android and iOS configuration
+├── capacitor.config.ts       # Capacitor 9 Android and iOS configuration
 ├── eslint.config.js          # ESLint 9 flat configuration
 ├── index.html                # Control deck entry
 ├── package.json              # Scripts and dependencies
@@ -144,7 +144,9 @@ RubberDeck/
 
 `src/protocol/` has zero browser, DOM, or Capacitor dependencies so protocol framing, validation, and ACK queueing remain deterministic and testable in Node.
 
-## Capacitor 8 Mobile Build
+## Capacitor 9 Mobile Build
+
+Native builds need Node.js 24 or newer, and Xcode 27 or newer for iOS. See [docs/transports.md](docs/transports.md) for details and for moving a Capacitor 8 project.
 
 ```bash
 npx cap add android
@@ -169,7 +171,7 @@ Separating runtime HID control from firmware flashing keeps the PWA bundle small
 
 ### Which browsers support Web Bluetooth and Web Serial?
 
-Desktop Chromium browsers support both Web Bluetooth and Web Serial over HTTPS or `localhost`. iOS Safari does not expose Web Bluetooth, so use the Capacitor 8 iOS build via `CapacitorBleTransport`.
+Desktop Chromium browsers support both Web Bluetooth and Web Serial over HTTPS or `localhost`. iOS Safari does not expose Web Bluetooth, so use the Capacitor 9 iOS build via `CapacitorBleTransport`.
 
 ### Does RubberDeck work offline?
 
