@@ -11,14 +11,22 @@ Milestones reflect concrete engineering work tracked by version tag. Scope may a
 - [x] Standalone PWA build with GitHub Pages deployment and Capacitor 9 mobile configuration.
 - [x] Repository governance, CI verification, and automated release pipeline.
 
-## v0.2.0: Macro Management and Diagnostics
+## v1.0.0: App Store Release
+
+- [x] Redesigned interface with dark and light themes on phone, tablet, and desktop.
+- [x] Interface, permission text, and store listing in English, Turkish, German, French, and Spanish.
+- [x] iOS project with privacy manifest, icon, launch screen, and screenshots.
+- [ ] Bluetooth connection checked on an iPhone with a RubberOtter and a RubberOrca board.
+- [ ] App Store submission.
+
+## v1.1.0: Macro Management and Diagnostics
 
 - [ ] Import and export for RubberOrca NVS macro banks (`m0..m15`) as JSON.
 - [ ] Live packet inspector showing raw TX/RX frames, sequence IDs, and ACK error codes.
 - [ ] Reconnect recovery for transient BLE GATT drops on Android and iOS.
 - [ ] Expanded unit tests for transport adapters and command queue edge cases.
 
-## v1.0.0: Production Mobile and Desktop Release
+## Later
 
 - [ ] Signed Android APK and iOS TestFlight build pipelines via Capacitor 9.
 - [ ] Protocol v1 stability freeze verified against both RubberOtter and RubberOrca hardware revisions.
