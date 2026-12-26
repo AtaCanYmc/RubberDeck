@@ -5,7 +5,7 @@
 ## Try the Mock Device
 
 1. Open https://atacanymc.github.io/RubberDeck/.
-2. Choose **Mock** in the transport selector and press **Connect**.
+2. Choose **Demo** in the connection selector and press **Connect**.
 3. Use any panel. Nothing leaves the page, and framed commands receive a simulated acknowledgement.
 
 ## Connect a Board
@@ -20,14 +20,14 @@ Then connect:
 1. Plug the board into the computer you want to control.
 2. Open the deck in a [supported browser](transports.md#transport-matrix) on your phone or on any computer.
 3. Select **RubberOtter** or **RubberOrca** in the header. The profile sets the payload limit and the visible panels, so it must match the board.
-4. Choose **Web BLE** for Bluetooth or **USB CDC** for a cable.
+4. Choose **Bluetooth** or **USB**.
 5. Press **Connect** and pick the board in the browser prompt.
 
 The connection button shows the device name once the link is open.
 
 ## Send a Command
 
-Open **Console**, enter a command, and press **Send Framed Packet**:
+Open **Console**, enter a command, and press **Send command**:
 
 ```text
 type "git status" && delay 150 && enter

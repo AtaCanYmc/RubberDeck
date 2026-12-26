@@ -9,7 +9,7 @@ import type {
   TransportDevice,
   TransportKind,
 } from '../transport';
-import { LOCALES, type Locale } from '../i18n';
+import { LOCALES, MESSAGES, type Locale, type Messages } from '../i18n';
 
 export type LogDirection = 'tx' | 'rx' | 'info' | 'error';
 
@@ -52,7 +52,7 @@ interface DeckState {
   setConnectedDevice: (device: TransportDevice | null) => void;
   setHapticsEnabled: (enabled: boolean) => void;
   setTrackpadSensitivity: (value: number) => void;
-  toggleTheme: () => void;
+  setTheme: (theme: ThemeMode) => void;
   setLocale: (locale: Locale) => void;
   appendLog: (direction: LogDirection, message: string) => void;
   clearLogs: () => void;
@@ -102,14 +102,12 @@ export const useDeckStore = create<DeckState>((set) => ({
   setConnectedDevice: (connectedDevice) => set({ connectedDevice }),
   setHapticsEnabled: (hapticsEnabled) => set({ hapticsEnabled }),
   setTrackpadSensitivity: (trackpadSensitivity) => set({ trackpadSensitivity }),
-  toggleTheme: () =>
-    set((state) => {
-      const next: ThemeMode = state.theme === 'dark' ? 'light' : 'dark';
-      if (typeof window !== 'undefined') {
-        window.localStorage.setItem('rubberdeck-theme', next);
-      }
-      return { theme: next };
-    }),
+  setTheme: (theme) => {
+    if (typeof window !== 'undefined') {
+      window.localStorage.setItem('rubberdeck-theme', theme);
+    }
+    set({ theme });
+  },
   setLocale: (locale) => {
     if (typeof window !== 'undefined') {
       window.localStorage.setItem('rubberdeck-locale', locale);
@@ -135,4 +133,8 @@ export const useDeckStore = create<DeckState>((set) => ({
 
 export function selectActiveProfile(state: DeckState): DeviceProfile {
   return DEVICE_PROFILES[state.profileId];
+}
+
+export function selectMessages(state: DeckState): Messages {
+  return MESSAGES[state.locale];
 }

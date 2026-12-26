@@ -18,8 +18,8 @@ export default defineConfig(({ mode }) => ({
         name: 'RubberDeck',
         short_name: 'RubberDeck',
         description: 'Unified BLE 5.0 and USB CDC control console for RubberOtter and RubberOrca HID devices.',
-        theme_color: '#09090b',
-        background_color: '#09090b',
+        theme_color: '#0b1a20',
+        background_color: '#0b1a20',
         display: 'standalone',
         orientation: 'portrait',
         icons: [
