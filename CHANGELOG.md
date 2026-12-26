@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.1](https://github.com/AtaCanYmc/RubberDeck/compare/rubberdeck-v1.0.0...rubberdeck-v1.0.1) (2026-12-26)
+
+
+### Documentation
+
+* restructure roadmap after the 1.0.0 release ([#25](https://github.com/AtaCanYmc/RubberDeck/issues/25)) ([4db20c2](https://github.com/AtaCanYmc/RubberDeck/commit/4db20c2bd54ad7927bc261901d4cfab9711f226f))
+
 ## [1.0.0](https://github.com/AtaCanYmc/RubberDeck/compare/rubberdeck-v0.1.2...rubberdeck-v1.0.0) (2026-12-26)
 
 
