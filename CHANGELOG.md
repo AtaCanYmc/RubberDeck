@@ -1,5 +1,22 @@
 # Changelog
 
+## [1.0.0](https://github.com/AtaCanYmc/RubberDeck/compare/rubberdeck-v0.1.2...rubberdeck-v1.0.0) (2026-12-26)
+
+
+### Features
+
+* **ios:** prepare the app for the App Store ([#23](https://github.com/AtaCanYmc/RubberDeck/issues/23)) ([5132927](https://github.com/AtaCanYmc/RubberDeck/commit/51329276b6a142c348fe74347a7f0c0a534609ef))
+
+
+### Bug Fixes
+
+* **mobile:** align Capacitor CLI with the 9.x packages ([#21](https://github.com/AtaCanYmc/RubberDeck/issues/21)) ([6040f51](https://github.com/AtaCanYmc/RubberDeck/commit/6040f51086b27aa021f81df9fa6efd72059c8797))
+
+
+### Documentation
+
+* plan 1.0.0 as the App Store release ([#24](https://github.com/AtaCanYmc/RubberDeck/issues/24)) ([9c3b817](https://github.com/AtaCanYmc/RubberDeck/commit/9c3b817dda014dd751f44e6dbba5d5c3ef1b183a))
+
 ## [0.1.2](https://github.com/AtaCanYmc/RubberDeck/compare/rubberdeck-v0.1.1...rubberdeck-v0.1.2) (2026-12-26)
 
 

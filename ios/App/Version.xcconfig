@@ -1,3 +1,3 @@
 // Release Please updates the version. Raise the build number for every upload of the same version.
-MARKETING_VERSION = 0.1.2 // x-release-please-version
+MARKETING_VERSION = 1.0.0 // x-release-please-version
 CURRENT_PROJECT_VERSION = 1
